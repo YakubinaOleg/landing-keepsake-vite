@@ -6,7 +6,7 @@ section#journal.section.journal(aria-labelledby='journal-title')
       each post in posts
         article.posts__item
           .posts__thumb
-            +picture(post.image, '', 300, 300).posts__img
+            +picture(post.image, '', 300, 300, [150, 300], '(min-width: 768px) 150px, 96px').posts__img
           .posts__body
             p.posts__meta
               time(datetime=post.date) #{ post.dateLabel }

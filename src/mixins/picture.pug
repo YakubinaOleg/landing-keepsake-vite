@@ -1,10 +1,17 @@
-mixin picture(name, alt, width, height, lazy = true)
-  //- проста версія, у завданні 5 стане AVIF/WebP/JPEG
-  img(
-    src=`/src/assets/images/${name}.webp`,
-    alt=alt,
-    width=width,
-    height=height,
-    loading=lazy ? 'lazy' : false,
-    decoding='async'
-  )&attributes(attributes)
+mixin picture(name, alt, width, height, widths, sizes, lazy = true)
+  - const base = `/src/assets/images/${name}`;
+  - const largest = widths[widths.length - 1];
+  - const srcset = (ext) => widths.map((w) => `${base}-${w}.${ext} ${w}w`).join(', ');
+  //- AVIF перед WebP: браузер бере перший формат, який уміє
+  picture
+    source(type='image/avif', srcset=srcset('avif'), sizes=sizes)
+    source(type='image/webp', srcset=srcset('webp'), sizes=sizes)
+    img(
+      src=`${base}-${largest}.jpg`,
+      alt=alt,
+      width=width,
+      height=height,
+      loading=lazy ? 'lazy' : false,
+      fetchpriority=lazy ? false : 'high',
+      decoding='async'
+    )&attributes(attributes)
