@@ -16,6 +16,7 @@
   "devDependencies": {
     "@prettier/plugin-pug": "^3.6.0",
     "@vituum/vite-plugin-pug": "^2.0.1",
+    "autoprefixer": "^10.7.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.2",
     "prettier": "^3.10.1",
